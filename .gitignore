@@ -28,3 +28,6 @@ Thumbs.db
 
 # ETL output
 src/output/
+
+# Local ETL test datasets
+src/data/*.csv

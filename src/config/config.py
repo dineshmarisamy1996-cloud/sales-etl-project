@@ -1,9 +1,12 @@
 import os
 
-#BASE_DIR it's just finding your project's root folder.
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-INPUT_FILE = os.path.join(BASE_DIR, "data", "sales.csv")
+# Local testing
+INPUT_FILE = os.getenv(
+    "SALES_INPUT_FILE",
+    os.path.join(BASE_DIR, "data", "sales.csv")
+)
 
 OUTPUT_PATH = os.path.join(BASE_DIR, "output", "sales_parquet")
 

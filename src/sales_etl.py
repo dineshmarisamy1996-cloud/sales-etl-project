@@ -50,8 +50,12 @@ def main():
     spark = (
         SparkSession.builder
         .appName(APP_NAME)
-        .master("local[*]")
+        .master("local[2]")
         # .config("spark.hadoop.io.native.lib.available", "false")
+        .config(
+            "spark.hadoop.fs.s3a.aws.credentials.provider",
+            "software.amazon.awssdk.auth.credentials.ProfileCredentialsProvider"
+        )
         .getOrCreate()
     )
 
