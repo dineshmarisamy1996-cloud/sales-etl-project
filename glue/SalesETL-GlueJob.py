@@ -27,6 +27,12 @@ spark = glueContext.spark_session
 job = Job(glueContext)
 job.init(args['JOB_NAME'], args)
 
+# CI/CD Deployment Verification
+print("========================================")
+print("CI/CD TEST: Updated Glue Script Deployed")
+print("Deployment Version: V2")
+print("========================================")
+
 # Read only the CSV file passed by Lambda / Step Functions
 source_df = spark.read \
     .option("header", "true") \
